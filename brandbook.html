@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brandbook — Real Bombas Injetoras v1.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green-primary: #1B5E20;
+  --green-light: #2E7D32;
+  --green-dark: #0D3B11;
+  --black: #111111;
+  --white: #FFFFFF;
+  --gray-light: #F5F5F5;
+  --gray-mid: #666666;
+  --gray-border: #E0E0E0;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', 'Arial', sans-serif;
+}
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body);
+  color: var(--black);
+  background: #E8E8E8;
+  line-height: 1.6;
+}
+
+/* ========== PAGE SYSTEM ========== */
+.page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 40px;
+  background: var(--white);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.15);
+}
+.page-inner {
+  padding: 80px 80px;
+}
+
+/* ========== TYPOGRAPHY HELPERS ========== */
+.section-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green-primary);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--gray-mid);
+  line-height: 1.6;
+  max-width: 600px;
+}
+.divider-green {
+  width: 60px;
+  height: 3px;
+  background: var(--green-primary);
+  margin: 24px 0;
+  border: none;
+}
+.page-number {
+  position: absolute;
+  bottom: 30px;
+  right: 40px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-border);
+  letter-spacing: 0.05em;
+}
+.page-footer-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--green-primary);
+}
+
+/* ========== COVER PAGE ========== */
+.cover {
+  background: var(--green-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 100px 80px;
+  min-height: 100vh;
+  position: relative;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255,255,255,0.03) 10px,
+    rgba(255,255,255,0.03) 12px
+  );
+}
+.cover * { position: relative; z-index: 1; }
+.cover-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 160px;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 0.85;
+  margin-bottom: 0;
+}
+.cover-brand-sub {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 42px;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.cover-divider {
+  width: 120px;
+  height: 3px;
+  background: rgba(255,255,255,0.4);
+  margin: 48px 0 32px;
+  border: none;
+}
+.cover-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.cover-version {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.05em;
+  margin-top: 12px;
+}
+.cover-hex-pattern {
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.06;
+}
+.cover-bottom-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--white);
+  opacity: 0.2;
+}
+
+/* ========== INDEX PAGE ========== */
+.index-list { list-style: none; padding: 0; margin-top: 48px; }
+.index-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--gray-light);
+  transition: background 0.2s;
+}
+.index-item:first-child { border-top: 2px solid var(--black); }
+.index-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--green-primary);
+  width: 40px;
+  flex-shrink: 0;
+}
+.index-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--black);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  flex: 1;
+}
+.index-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--gray-border);
+  margin: 0 16px;
+  min-width: 40px;
+  height: 1px;
+  align-self: center;
+}
+.index-page {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--gray-mid);
+}
+
+/* ========== BRAND CONCEPT ========== */
+.keyword-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 72px;
+  color: var(--green-primary);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 32px 0;
+  opacity: 0.15;
+  position: absolute;
+  right: 40px;
+  top: 80px;
+  writing-mode: vertical-rl;
+}
+.personality-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+}
+.personality-table th {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 14px 20px;
+  text-align: left;
+  border-bottom: 2px solid var(--black);
+}
+.personality-table th:first-child { color: var(--green-primary); }
+.personality-table th:last-child { color: #CC3333; }
+.personality-table td {
+  padding: 14px 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--gray-light);
+  vertical-align: top;
+}
+.personality-table td:first-child { color: var(--black); font-weight: 500; }
+.personality-table td:last-child { color: var(--gray-mid); }
+.archetype-box {
+  background: var(--gray-light);
+  padding: 32px;
+  border-left: 4px solid var(--green-primary);
+  margin: 32px 0;
+}
+.archetype-box h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: var(--green-primary);
+  margin-bottom: 8px;
+}
+.archetype-box p {
+  font-size: 15px;
+  color: var(--gray-mid);
+  line-height: 1.6;
+}
+
+/* ========== COLOR SWATCHES ========== */
+.color-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 40px;
+}
+.color-card {
+  border: 1px solid var(--gray-border);
+  overflow: hidden;
+}
+.color-swatch {
+  height: 140px;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+}
+.color-swatch-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.color-info {
+  padding: 20px;
+}
+.color-info-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+.color-info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--gray-light);
+}
+.color-info-label {
+  font-weight: 600;
+  color: var(--gray-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 10px;
+}
+.color-info-value {
+  font-family: 'SF Mono', 'Consolas', monospace;
+  font-size: 12px;
+  color: var(--black);
+}
+.color-usage {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--gray-mid);
+  line-height: 1.5;
+}
+
+/* Proportion visual */
+.proportion-bar {
+  display: flex;
+  height: 60px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+.proportion-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Combination samples */
+.combo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+.combo-sample {
+  padding: 20px 16px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  border-radius: 4px;
+  position: relative;
+}
+.combo-ratio {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 10px;
+  margin-top: 6px;
+  opacity: 0.7;
+}
+.combo-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.2);
+  color: inherit;
+  letter-spacing: 0.04em;
+}
+
+/* Prohibited combos */
+.prohibited-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+.prohibited-sample {
+  padding: 20px 16px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 4px;
+  position: relative;
+  opacity: 0.7;
+}
+.prohibited-x {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prohibited-x::before, .prohibited-x::after {
+  content: '';
+  position: absolute;
+  width: 80%;
+  height: 3px;
+  background: #CC3333;
+  border-radius: 2px;
+}
+.prohibited-x::before { transform: rotate(45deg); }
+.prohibited-x::after { transform: rotate(-45deg); }
+
+/* ========== TYPOGRAPHY SECTION ========== */
+.type-specimen-box {
+  background: var(--gray-light);
+  padding: 40px;
+  margin: 24px 0;
+  border-radius: 4px;
+}
+.type-specimen-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+  margin-bottom: 16px;
+}
+.type-specimen-alpha {
+  font-size: 32px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: var(--black);
+}
+.type-specimen-nums {
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  color: var(--gray-mid);
+  margin-top: 8px;
+}
+.type-hierarchy {
+  margin: 32px 0;
+}
+.type-hierarchy-item {
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--gray-light);
+}
+.type-hierarchy-meta {
+  width: 140px;
+  flex-shrink: 0;
+}
+.type-hierarchy-tag {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-primary);
+}
+.type-hierarchy-spec {
+  font-family: 'SF Mono', 'Consolas', monospace;
+  font-size: 11px;
+  color: var(--gray-mid);
+  margin-top: 4px;
+}
+.type-hierarchy-sample {
+  flex: 1;
+}
+
+/* ========== LOGO SECTION ========== */
+.logo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 32px 0;
+}
+.logo-variant {
+  padding: 40px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  min-height: 180px;
+  position: relative;
+}
+.logo-variant-label {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.logo-dont-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+.logo-dont {
+  border: 2px solid #EEE;
+  border-radius: 4px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+.logo-dont::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  background: #CC3333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-dont-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  color: #CC3333;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* Protection area */
+.protection-area {
+  border: 2px dashed var(--green-primary);
+  padding: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 24px 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba(27,94,32,0.03) 8px,
+    rgba(27,94,32,0.03) 10px
+  );
+}
+.protection-label {
+  position: absolute;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--green-primary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.protection-label.top { top: 8px; left: 50%; transform: translateX(-50%); }
+.protection-label.bottom { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.protection-label.left { left: 8px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+.protection-label.right { right: 8px; top: 50%; transform: translateY(-50%) rotate(90deg); }
+
+/* ========== PATTERNS SECTION ========== */
+.pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 32px 0;
+}
+.pattern-card {
+  border: 1px solid var(--gray-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.pattern-preview {
+  height: 160px;
+  position: relative;
+}
+.pattern-info {
+  padding: 16px;
+}
+.pattern-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--black);
+}
+.pattern-desc {
+  font-size: 12px;
+  color: var(--gray-mid);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* Diagonal pattern */
+.pat-diagonal {
+  background: var(--black);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(27, 94, 32, 0.2) 10px,
+    rgba(27, 94, 32, 0.2) 12px
+  );
+}
+/* Hex pattern */
+.pat-hex {
+  background-color: var(--white);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66ZM28 100L0 84L0 50L28 34L56 50L56 84L28 100Z' fill='none' stroke='%231B5E20' stroke-width='1' opacity='0.15'/%3E%3C/svg%3E");
+}
+/* Calibration pattern */
+.pat-calibration {
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Divider styles */
+.divider-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin: 24px 0;
+}
+.divider-item {
+  padding: 24px;
+  border: 1px solid var(--gray-border);
+  border-radius: 4px;
+}
+.divider-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+  margin-bottom: 16px;
+}
+
+/* ========== CODE BLOCK ========== */
+.code-block {
+  background: #1E1E1E;
+  border-radius: 8px;
+  padding: 0;
+  margin: 24px 0;
+  overflow: hidden;
+  font-size: 12px;
+}
+.code-header {
+  background: #2D2D2D;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.code-dot { width: 12px; height: 12px; border-radius: 50%; }
+.code-dot.red { background: #FF5F56; }
+.code-dot.yellow { background: #FFBD2E; }
+.code-dot.green { background: #27CA40; }
+.code-title {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #888;
+  margin-left: 8px;
+}
+.code-body {
+  padding: 24px;
+  font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #D4D4D4;
+  overflow-x: auto;
+  white-space: pre;
+}
+.code-body .comment { color: #6A9955; }
+.code-body .prop { color: #9CDCFE; }
+.code-body .val { color: #CE9178; }
+.code-body .selector { color: #D7BA7D; }
+.code-body .punct { color: #808080; }
+
+/* ========== APPLICATIONS ========== */
+.app-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin: 32px 0;
+}
+/* Business card */
+.biz-card {
+  width: 100%;
+  aspect-ratio: 90/50;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  position: relative;
+}
+.biz-card-front {
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  height: 100%;
+}
+.biz-card-front .biz-stripe {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--green-primary);
+}
+.biz-card-back {
+  background: var(--green-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.biz-card-back::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 18px,
+    rgba(255,255,255,0.04) 18px,
+    rgba(255,255,255,0.04) 19px
+  );
+}
+.biz-card-back * { position: relative; z-index: 1; }
+
+/* Social media mock */
+.social-mock {
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+}
+.social-header {
+  background: var(--green-primary);
+  height: 15%;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+.social-body {
+  background: var(--white);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+.social-footer {
+  background: var(--black);
+  height: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+/* Hero mock */
+.hero-mock {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--black);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px;
+}
+.hero-mock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(27, 94, 32, 0.1) 10px,
+    rgba(27, 94, 32, 0.1) 12px
+  );
+}
+.hero-mock * { position: relative; z-index: 1; }
+
+/* ========== CREDITS PAGE ========== */
+.credits-page {
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+  padding: 80px;
+  position: relative;
+}
+.credits-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(27,94,32,0.05) 10px,
+    rgba(27,94,32,0.05) 12px
+  );
+}
+.credits-page * { position: relative; z-index: 1; }
+
+/* ========== PRINT STYLES ========== */
+@media print {
+  body { background: white; }
+  .page {
+    box-shadow: none;
+    margin: 0;
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+  .page:last-child { page-break-after: auto; }
+  @page { margin: 0; size: A4; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== -->
+<!-- PAGE 1: COVER                  -->
+<!-- ============================== -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-brand">REAL</div>
+    <div class="cover-brand-sub">BOMBAS INJETORAS</div>
+    <hr class="cover-divider">
+    <div class="cover-label">BRANDBOOK</div>
+    <div class="cover-version">v1.0 | Marco 2026</div>
+    <div class="cover-bottom-bar"></div>
+    <!-- Decorative hex SVG -->
+    <svg class="cover-hex-pattern" width="400" height="500" viewBox="0 0 400 500">
+      <pattern id="hexCover" width="56" height="100" patternUnits="userSpaceOnUse">
+        <path d="M28 66L0 50L0 16L28 0L56 16L56 50L28 66ZM28 100L0 84L0 50L28 34L56 50L56 84L28 100Z" fill="none" stroke="#FFF" stroke-width="1"/>
+      </pattern>
+      <rect width="400" height="500" fill="url(#hexCover)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ============================== -->
+<!-- PAGE 2: SUMARIO                -->
+<!-- ============================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="section-label">Indice</div>
+    <div class="section-title">Sumario</div>
+    <hr class="divider-green">
+    <ul class="index-list">
+      <li class="index-item">
+        <span class="index-num">01</span>
+        <span class="index-name">Conceito de Marca</span>
+        <span class="index-dots"></span>
+        <span class="index-page">03</span>
+      </li>
+      <li class="index-item">
+        <span class="index-num">02</span>
+        <span class="index-name">Paleta de Cores</span>
+        <span class="index-dots"></span>
+        <span class="index-page">04</span>
+      </li>
+      <li class="index-item">
+        <span class="index-num">03</span>
+        <span class="index-name">Tipografia</span>
+        <span class="index-dots"></span>
+        <span class="index-page">06</span>
+      </li>
+      <li class="index-item">
+        <span class="index-num">04</span>
+        <span class="index-name">Conceito de Logo</span>
+        <span class="index-dots"></span>
+        <span class="index-page">08</span>
+      </li>
+      <li class="index-item">
+        <span class="index-num">05</span>
+        <span class="index-name">Elementos Graficos</span>
+        <span class="index-dots"></span>
+        <span class="index-page">10</span>
+      </li>
+      <li class="index-item">
+        <span class="index-num">06</span>
+        <span class="index-name">CSS Custom Properties</span>
+        <span class="index-dots"></span>
+        <span class="index-page">11</span>
+      </li>
+      <li class="index-item">
+        <span class="index-num">07</span>
+        <span class="index-name">Aplicacoes da Marca</span>
+        <span class="index-dots"></span>
+        <span class="index-page">12</span>
+      </li>
+    </ul>
+  </div>
+  <span class="page-number">02</span>
+  <div class="page-footer-line"></div>
+</div>
+
+<!-- ============================== -->
+<!-- PAGE 3: CONCEITO DE MARCA      -->
+<!-- ============================== -->
+<div class="page">
+  <div class="page-inner" style="position:relative;">
+    <div class="keyword-hero">Precisao<br>Industrial</div>
+    <div class="section-label">01 — Conceito de Marca</div>
+    <div class="section-title">Precisao Industrial</div>
+    <hr class="divider-green">
+    <p class="section-subtitle" style="max-width:540px;">
+      A Real Bombas Injetoras nao e uma oficina generica. E uma casa de especialistas em sistemas de injecao diesel — um campo que exige conhecimento tecnico profundo, ferramentas de calibracao de alta precisao e anos de experiencia.
+    </p>
+
+    <div style="margin-top:48px;">
+      <div class="section-label" style="margin-bottom:16px;">Personalidade da Marca</div>
+      <table class="personality-table">
+        <thead>
+          <tr>
+            <th style="width:50%;">A marca E</th>
+            <th style="width:50%;">A marca NAO E</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tecnica</strong> — domina o assunto, fala com propriedade</td>
+            <td><strong>Generica</strong> — nunca se apresenta como "faz-tudo"</td>
+          </tr>
+          <tr>
+            <td><strong>Confiavel</strong> — entrega o que promete, sem surpresas</td>
+            <td><strong>Amadora</strong> — nunca improvisa ou trabalha no achismo</td>
+          </tr>
+          <tr>
+            <td><strong>Especialista</strong> — foco absoluto em injecao diesel</td>
+            <td><strong>Fragil</strong> — a marca transmite forca e solidez</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="archetype-box">
+      <h4>Arquetipo: O Especialista / O Artesao</h4>
+      <p>Quem domina a tecnica e faz com maestria. Nao precisa gritar para ser ouvido. O trabalho fala por si.</p>
+    </div>
+
+    <div style="margin-top:32px;">
+      <div class="section-label" style="margin-bottom:12px;">Tom de Voz</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div style="background:var(--gray-light); padding:20px; border-radius:4px;">
+          <div style="font-family:var(--font-display); font-weight:700; font-size:14px; text-transform:uppercase; color:var(--green-primary); margin-bottom:8px;">Direto</div>
+          <div style="font-size:13px; color:var(--gray-mid);">Sem rodeios. Tecnico quando necessario, mas acessivel.</div>
+        </div>
+        <div style="background:var(--gray-light); padding:20px; border-radius:4px;">
+          <div style="font-family:var(--font-display); font-weight:700; font-size:14px; text-transform:uppercase; color:var(--green-primary); margin-bottom:8px;">Confiante</div>
+          <div style="font-size:13px; color:var(--gray-mid);">Sem arrogancia. Zero linguagem "marketeira".</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="page-number">03</span>
+  <div class="page-footer-line"></div>
+</div>
+
+<!-- ============================== -->
+<!-- PAGE 4-5: PALETA DE CORES      -->
+<!-- ============================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="section-label">02 — Paleta de Cores</div>
+    <div class="section-title">Sistema Cromatico</div>
+    <hr class="divider-green">
+    <p class="section-subtitle">O sistema verde + preto + branco reforça estrategicamente o posicionamento: confiabilidade, autoridade tecnica e clareza profissional.</p>
+
+    <div class="color-grid">
+      <!-- Verde Injetor -->
+      <div class="color-card">
+        <div class="color-swatch" style="background:#1B5E20;">
+          <span class="color-swatch-name" style="color:#FFF;">Verde Injetor</span>
+        </div>
+        <div class="color-info">
+          <div class="color-info-title">#1B5E20 — Primaria</div>
+          <div class="color-info-row"><span class="color-info-label">HEX</span><span class="color-info-value">#1B5E20</span></div>
+          <div class="color-info-row"><span class="color-info-label">RGB</span><span class="color-info-value">27, 94, 32</span></div>
+          <div class="color-info-row"><span class="color-info-label">CMYK</span><span class="color-info-value">C:71 M:0 Y:66 K:63</span></div>
+          <div class="color-info-row"><span class="color-info-label">Pantone</span><span class="color-info-value">3425 C</span></div>
+          <div class="color-usage">Headers, CTAs, elementos de navegacao, icones primarios, faixas de identidade.</div>
+        </div>
+      </div>
+      <!-- Verde Precisao -->
+      <div class="color-card">
+        <div class="color-swatch" style="background:#2E7D32;">
+          <span class="color-swatch-name" style="color:#FFF;">Verde Precisao</span>
+        </div>
+        <div class="color-info">
+          <div class="color-info-title">#2E7D32 — Secundaria</div>
+          <div class="color-info-row"><span class="color-info-label">HEX</span><span class="color-info-value">#2E7D32</span></div>
+          <div class="color-info-row"><span class="color-info-label">RGB</span><span class="color-info-value">46, 125, 50</span></div>
+          <div class="color-info-row"><span class="color-info-label">CMYK</span><span class="color-info-value">C:63 M:0 Y:60 K:51</span></div>
+          <div class="color-info-row"><span class="color-info-label">Pantone</span><span class="color-info-value">7733 C</span></div>
+          <div class="color-usage">Hover states, highlights, badges, bordas ativas, selos de garantia.</div>
+        </div>
+      </div>
+      <!-- Preto Diesel -->
+      <div class="color-card">
+        <div class="color-swatch" style="background:#111111;">
+          <span class="color-swatch-name" style="color:#FFF;">Preto Diesel</span>
+        </div>
+        <div class="color-info">
+          <div class="color-info-title">#111111 — Secundaria</div>
+          <div class="color-info-row"><span class="color-info-label">HEX</span><span class="color-info-value">#111111</span></div>
+          <div class="color-info-row"><span class="color-info-label">RGB</span><span class="color-info-value">17, 17, 17</span></div>
+          <div class="color-info-row"><span class="color-info-label">CMYK</span><span class="color-info-value">C:0 M:0 Y:0 K:93</span></div>
+          <div class="color-info-row"><span class="color-info-label">Pantone</span><span class="color-info-value">Black 6 C</span></div>
+          <div class="color-usage">Titulos, rodapes, fundos de autoridade, contornos criticos.</div>
+        </div>
+      </div>
+      <!-- Branco Limpo -->
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FFFFFF; border:1px solid #E0E0E0; border-bottom:none;">
+          <span class="color-swatch-name" style="color:#111;">Branco Limpo</span>
+        </div>
+        <div class="color-info">
+          <div class="color-info-title">#FFFFFF — Neutra</div>
+          <div class="color-info-row"><span class="color-info-label">HEX</span><span class="color-info-value">#FFFFFF</span></div>
+          <div class="color-info-row"><span class="color-info-label">RGB</span><span class="color-info-value">255, 255, 255</span></div>
+          <div class="color-info-row"><span class="color-info-label">CMYK</span><span class="color-info-value">C:0 M:0 Y:0 K:0</span></div>
+          <div class="color-usage">Background principal, texto sobre fundos escuros, cards e containers.</div>
+        </div>
+      </div>
+      <!-- Cinza Oficina -->
+      <div class="color-card">
+        <div class="color-swatch" style="background:#F5F5F5; border:1px solid #E0E0E0; border-bottom:none;">
+          <span class="color-swatch-name" style="color:#666;">Cinza Oficina</span>
+        </div>
+        <div class="color-info">
+          <div class="color-info-title">#F5F5F5 — Neutra</div>
+          <div class="color-info-row"><span class="color-info-label">HEX</span><span class="color-info-value">#F5F5F5</span></div>
+          <div class="color-info-row"><span class="color-info-label">RGB</span><span class="color-info-value">245, 245, 245</span></div>
+          <div class="color-info-row"><span class="color-info-label">CMYK</span><span class="color-info-value">C:0 M:0 Y:0 K:4</span></div>
+          <div class="color-usage">Background alternativo, fundos de cards, areas de depoimentos.</div>
+        </div>
+      </div>
+      <!-- Cinza Motor -->
+      <div class="color-card">
+        <div class="color-swatch" style="background:#666666;">
+          <span class="color-swatch-name" style="color:#FFF;">Cinza Motor</span>
+        </div>
+        <div class="color-info">
+          <div class="color-info-title">#666666 — Texto Secundario</div>
+          <div class="color-info-row"><span class="color-info-label">HEX</span><span class="color-info-value">#666666</span></div>
+          <div class="color-info-row"><span class="color-info-label">RGB</span><span class="color-info-value">102, 102, 102</span></div>
+          <div class="color-info-row"><span class="color-info-label">CMYK</span><span class="color-info-value">C:0 M:0 Y:0 K:60</span></div>
+          <div class="color-info-row"><span class="color-info-label">Pantone</span><span class="color-info-value">Cool Gray 9 C</span></div>
+          <div class="color-usage">Texto secundario, legendas, captions, placeholders.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="page-number">04</span>
+  <div class="page-footer-line"></div>
+</div>
+
+<!-- PAGE 5: COLOR RULES -->
+<div class="page">
+  <div class="page-inner">
+    <div class="section-label">02 — Paleta de Cores (continuacao)</div>
+    <div class="section-title">Regras de Uso</div>
+    <hr class="divider-green">
+
+    <!-- 60/30/10 Rule -->
+    <div style="margin-top:32px;">
+      <div class="section-label" style="margin-bottom:16px;">Regra de Proporcao 60 / 30 / 10</div>
+      <div class="proportion-bar">
+        <div class="proportion-segment" style="flex:6; background:#FFFFFF; color:#666; border:1px solid #E0E0E0; border-right:none;">60% Branco + Cinza</div>
+        <div class="proportion-segment" style="flex:3; background:#1B5E20; color:#FFF;">30% Verde</div>
+        <div class="proportion-segment" style="flex:1; background:#111111; color:#FFF;">10%</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:12px;">
+        <div style="font-size:12px; color:var(--gray-mid);">Backgrounds, espacamentos, areas de respiro</div>
+        <div style="font-size:12px; color:var(--gray-mid);">Headers, CTAs, secoes de destaque</div>
+        <div style="font-size:12px; color:var(--gray-mid);">Titulos, acentos</div>
+      </div>
+    </div>
+
+    <!-- Approved Combinations -->
+    <div style="margin-top:48px;">
+      <div class="section-label" style="margin-bottom:16px;">Combinacoes Aprovadas (WCAG AA+)</div>
+      <div class="combo-grid">
+        <div class="combo-sample" style="background:#FFFFFF; color:#111111; border:1px solid #E0E0E0;">
+          Texto Principal<span class="combo-ratio">18.1:1</span>
+          <span class="combo-badge" style="background:#1B5E20; color:#FFF;">AAA</span>
+        </div>
+        <div class="combo-sample" style="background:#FFFFFF; color:#1B5E20; border:1px solid #E0E0E0;">
+          Verde s/ Branco<span class="combo-ratio">7.5:1</span>
+          <span class="combo-badge" style="background:#1B5E20; color:#FFF;">AAA</span>
+        </div>
+        <div class="combo-sample" style="background:#1B5E20; color:#FFFFFF;">
+          Branco s/ Verde<span class="combo-ratio">7.5:1</span>
+          <span class="combo-badge">AAA</span>
+        </div>
+        <div class="combo-sample" style="background:#111111; color:#FFFFFF;">
+          Branco s/ Preto<span class="combo-ratio">18.1:1</span>
+          <span class="combo-badge">AAA</span>
+        </div>
+        <div class="combo-sample" style="background:#FFFFFF; color:#666666; border:1px solid #E0E0E0;">
+          Cinza s/ Branco<span class="combo-ratio">5.7:1</span>
+          <span class="combo-badge" style="background:#666; color:#FFF;">AA</span>
+        </div>
+        <div class="combo-sample" style="background:#111111; color:#2E7D32;">
+          Verde s/ Preto<span class="combo-ratio">4.8:1</span>
+          <span class="combo-badge" style="background:#2E7D32; color:#FFF;">AA</span>
+        </div>
+        <div class="combo-sample" style="background:#F5F5F5; color:#111111;">
+          Preto s/ Cinza<span class="combo-ratio">17.1:1</span>
+          <span class="combo-badge" style="background:#1B5E20; color:#FFF;">AAA</span>
+        </div>
+        <div class="combo-sample" style="background:#F5F5F5; color:#1B5E20;">
+          Verde s/ Cinza<span class="combo-ratio">7.1:1</span>
+          <span class="combo-badge" style="background:#1B5E20; color:#FFF;">AAA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prohibited Combinations -->
+    <div style="margin-top:48px;">
+      <div class="section-label" style="margin-bottom:16px; color:#CC3333;">Combinacoes Proibidas</div>
+      <div class="prohibited-grid">
+        <div class="prohibited-sample" style="background:#111111; color:#1B5E20;">
+          Texto<span class="combo-ratio">3.0:1</span>
+          <div class="prohibited-x"></div>
+        </div>
+        <div class="prohibited-sample" style="background:#1B5E20; color:#666666;">
+          Texto<span class="combo-ratio">2.5:1</span>
+          <div class="prohibited-x"></div>
+        </div>
+        <div class="prohibited-sample" style="background:#1B5E20; color:#2E7D32;">
+          Texto<span class="combo-ratio">1.6:1</span>
+          <div class="prohibited-x"></div>
+        </div>
+        <div class="prohibited-sample" style="background:#F5F5F5; color:#666666;">
+          &lt;16px<span class="combo-ratio">5.4:1</span>
+          <div class="prohibited-x"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="page-number">05</span>
+  <div class="page-footer-line"></div>
+</div>
+
+<!-- ============================== -->
+<!-- PAGE 6-7: TIPOGRAFIA           -->
+<!-- ============================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="section-label">03 — Tipografia</div>
+    <div class="section-title">Sistema Tipografico</div>
+    <hr class="divider-green">
+
+    <!-- Barlow Condensed Specimen -->
+    <div class="type-specimen-box">
+      <div class="type-specimen-label">Fonte Primaria — Barlow Condensed (Bold 700 / SemiBold 600)</div>
+      <div class="type-specimen-alpha" style="font-family:var(--font-display); font-weight:700;">
+        ABCDEFGHIJKLMNOPQRSTUVWXYZ
+      </div>
+      <div class="type-specimen-alpha" style="font-family:var(--font-display); font-weight:700; font-size:28px; margin-top:4px;">
+        abcdefghijklmnopqrstuvwxyz
+      </div>
+      <div class="type-specimen-nums" style="font-family:var(--font-display); font-weight:700;">
+        0123456789 !@#$%&*()
+      </div>
+      <div style="margin-top:16px; font-family:var(--font-display); font-weight:600; font-size:18px; color:var(--gray-mid);">
+        SemiBold 600 — "Bomba Injetora Bosch VE"
+      </div>
+    </div>
+
+    <!-- Inter Specimen -->
+    <div class="type-specimen-box" style="background:var(--black);">
+      <div class="type-specimen-label" style="color:var(--gray-mid);">Fonte Secundaria — Inter (Regular 400 / Medium 500 / SemiBold 600)</div>
+      <div class="type-specimen-alpha" style="font-family:var(--font-body); font-weight:400; color:#FFF; font-size:28px;">
+        ABCDEFGHIJKLMNOPQRSTUVWXYZ
+      </div>
+      <div class="type-specimen-alpha" style="font-family:var(--font-body); font-weight:400; color:#FFF; font-size:28px; margin-top:4px;">
+        abcdefghijklmnopqrstuvwxyz
+      </div>
+      <div class="type-specimen-nums" style="font-family:var(--font-body); font-weight:400; color:var(--gray-mid); font-size:24px;">
+        0123456789 !@#$%&*()
+      </div>
+      <div style="margin-top:16px; display:flex; gap:24px;">
+        <span style="font-family:var(--font-body); font-weight:400; font-size:15px; color:#AAA;">Regular 400</span>
+        <span style="font-family:var(--font-body); font-weight:500; font-size:15px; color:#CCC;">Medium 500</span>
+        <span style="font-family:var(--font-body); font-weight:600; font-size:15px; color:#FFF;">SemiBold 600</span>
+      </div>
+    </div>
+
+    <!-- Pairing Justification -->
+    <div style="margin-top:32px; background:var(--gray-light); padding:24px 32px; border-left:4px solid var(--green-primary); border-radius:0 4px 4px 0;">
+      <div style="font-family:var(--font-display); font-weight:700; font-size:16px; text-transform:uppercase; color:var(--green-primary); margin-bottom:8px;">Justificativa do Pairing</div>
+      <p style="font-size:14px; color:var(--gray-mid); line-height:1.6;">
+        Barlow Condensed + Inter segue o principio de <strong style="color:var(--black);">contraste com coerencia</strong>: ambas sans-serif com raizes grotescas, mas a Barlow e condensada/impactante enquanto a Inter e aberta/legivel. O contraste de proporcao cria hierarquia visual imediata sem conflito estetico.
+      </p>
+    </div>
+  </div>
+  <span class="page-number">06</span>
+  <div class="page-footer-line"></div>
+</div>
+
+<!-- PAGE 7: TYPE HIERARCHY -->
+<div class="page">
+  <div class="page-inner">
+    <div class="section-label">03 — Tipografia (continuacao)</div>
+    <div class="section-title">Hierarquia Tipografica</div>
+    <hr class="divider-green">
+
+    <div class="type-hierarchy">
+      <!-- H1 -->
+      <div class="type-hierarchy-item">
+        <div class="type-hierarchy-meta">
+          <div class="type-hierarchy-tag">H1</div>
+          <div class="type-hierarchy-spec">Barlow Bold 700<br>48px / 1.1<br>-0.02em, UPPER</div>
+        </div>
+        <div class="type-hierarchy-sample">
+          <span style="font-family:var(--font-display); font-weight:700; font-size:48px; line-height:1.1; letter-spacing:-0.02em; text-transform:uppercase; color:var(--black);">Titulo Principal</span>
+        </div>
+      </div>
+      <!-- H2 -->
+      <div class="type-hierarchy-item">
+        <div class="type-hierarchy-meta">
+          <div class="type-hierarchy-tag">H2</div>
+          <div class="type-hierarchy-spec">Barlow Bold 700<br>36px / 1.15<br>-0.01em, UPPER</div>
+        </div>
+        <div class="type-hierarchy-sample">
+          <span style="font-family:var(--font-display); font-weight:700; font-size:36px; line-height:1.15; letter-spacing:-0.01em; text-transform:uppercase; color:var(--black);">Titulo de Secao</span>
+        </div>
+      </div>
+      <!-- H3 -->
+      <div class="type-hierarchy-item">
+        <div class="type-hierarchy-meta">
+          <div class="type-hierarchy-tag">H3</div>
+          <div class="type-hierarchy-spec">Barlow Semi 600<br>24px / 1.2<br>0, normal</div>
+        </div>
+        <div class="type-hierarchy-sample">
+          <span style="font-family:var(--font-display); font-weight:600; font-size:24px; line-height:1.2; color:var(--green-primary);">Subtitulo ou Nome de Servico</span>
+        </div>
+      </div>
+      <!-- Body -->
+      <div class="type-hierarchy-item">
+        <div class="type-hierarchy-meta">
+          <div class="type-hierarchy-tag">Body</div>
+          <div class="type-hierarchy-spec">Inter Regular 400<br>16px / 1.6<br>0</div>
+        </div>
+        <div class="type-hierarchy-sample">
+          <span style="font-family:var(--font-body); font-weight:400; font-size:16px; line-height:1.6; color:var(--black);">Texto principal de paragrafos, descricoes de servicos, conteudo geral do site. Precisao no servico, confianca no resultado.</span>
+        </div>
+      </div>
+      <!-- Body Small -->
+      <div class="type-hierarchy-item">
+        <div class="type-hierarchy-meta">
+          <div class="type-hierarchy-tag">Body Small</div>
+          <div class="type-hierarchy-spec">Inter Regular 400<br>14px / 1.5</div>
+        </div>
+        <div class="type-hierarchy-sample">
+          <span style="font-family:var(--font-body); font-weight:400; font-size:14px; line-height:1.5; color:var(--gray-mid);">Informacoes complementares, notas de rodape, disclaimers e textos de suporte.</span>
+        </div>
+      </div>
+      <!-- Caption -->
+      <div class="type-hierarchy-item">
+        <div class="type-hierarchy-meta">
+          <div class="type-hierarchy-tag">Caption</div>
+          <div class="type-hierarchy-spec">Inter Medium 500<br>12px / 1.4<br>0.04em, UPPER</div>
+        </div>
+        <div class="type-hierarchy-sample">
+          <span style="font-family:var(--font-body); font-weight:500; font-size:12px; line-height:1.4; letter-spacing:0.04em; text-transform:uppercase; color:var(--gray-mid);">Labels de formulario &bull; Categorias &bull; Tags &bull; Meta-informacoes</span>
+        </div>
+      </div>
+      <!-- Button -->
+      <div class="type-hierarchy-item" style="border-bottom:none;">
+        <div class="type-hierarchy-meta">
+          <div class="type-hierarchy-tag">Button / CTA</div>
+          <div class="type-hierarchy-spec">Barlow Bold 700<br>16px / 1<br>0.05em, UPPER</div>
+        </div>
+        <div class="type-hierarchy-sample">
+          <span style="display:inline-block; font-family:var(--font-display); font-weight:700; font-size:16px; letter-spacing:0.05em; text-transform:uppercase; color:#FFF; background:var(--green-primary); padding:16px 32px; border-radius:4px;">Solicite Orcamento</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="page-number">07</span>
+  <div class="page-footer-line"></div>
+</div>
+
+<!-- ============================== -->
+<!-- PAGE 8-9: LOGO                 -->
+<!-- ============================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="section-label">04 — Conceito de Logo</div>
+    <div class="section-title">Marca Visual</div>
+    <hr class="divider-green">
+    <p class="section-subtitle">Wordmark com elemento simbolico integrado. O nome "REAL" e o bloco principal — "Manda la na Real". O elemento de calibracao na letra "A" transforma tipografia em simbolo de precisao.</p>
+
+    <!-- Logo Variants Grid -->
+    <div class="logo-grid" style="margin-top:40px;">
+      <!-- Full Color on White -->
+      <div class="logo-variant" style="background:#FFFFFF; border:1px solid #E0E0E0;">
+        <span class="logo-variant-label" style="color:var(--gray-mid);">Full Color</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="380" height="95">
+          <text x="10" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#1B5E20" letter-spacing="2">RE</text>
+          <text x="97" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#1B5E20" letter-spacing="2">A</text>
+          <rect x="101" y="38" width="26" height="3" rx="0.5" fill="#FFFFFF"/>
+          <line x1="103" y1="34" x2="103" y2="42" stroke="#1B5E20" stroke-width="2"/>
+          <line x1="115" y1="34" x2="115" y2="42" stroke="#1B5E20" stroke-width="2"/>
+          <line x1="125" y1="34" x2="125" y2="42" stroke="#1B5E20" stroke-width="2"/>
+          <line x1="103" y1="38" x2="125" y2="38" stroke="#1B5E20" stroke-width="1.5"/>
+          <text x="133" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#1B5E20" letter-spacing="2">L</text>
+          <text x="12" y="90" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="22" fill="#111111" letter-spacing="6">BOMBAS INJETORAS</text>
+          <line x1="10" y1="70" x2="160" y2="70" stroke="#1B5E20" stroke-width="2"/>
+          <g transform="translate(200, 15)">
+            <polygon points="25,0 47,13 47,38 25,51 3,38 3,13" fill="none" stroke="#1B5E20" stroke-width="2.5"/>
+            <line x1="25" y1="51" x2="25" y2="72" stroke="#1B5E20" stroke-width="2.5"/>
+            <polygon points="20,72 30,72 25,80" fill="#1B5E20"/>
+            <line x1="15" y1="25" x2="35" y2="25" stroke="#1B5E20" stroke-width="1.5"/>
+            <line x1="25" y1="15" x2="25" y2="35" stroke="#1B5E20" stroke-width="1.5"/>
+            <circle cx="25" cy="25" r="5" fill="#1B5E20"/>
+          </g>
+          <text x="265" y="40" font-family="'Inter', 'Arial', sans-serif" font-weight="500" font-size="11" fill="#666666" letter-spacing="2">ESPECIALISTAS EM</text>
+          <text x="265" y="58" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="20" fill="#111111" letter-spacing="1">INJECAO DIESEL</text>
+          <text x="265" y="82" font-family="'Inter', 'Arial', sans-serif" font-weight="400" font-size="10" fill="#666666">Precisao. Confianca. Resultado.</text>
+        </svg>
+      </div>
+      <!-- Monochrome Black -->
+      <div class="logo-variant" style="background:#FFFFFF; border:1px solid #E0E0E0;">
+        <span class="logo-variant-label" style="color:var(--gray-mid);">Monocromatico</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="380" height="95">
+          <text x="10" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#111111" letter-spacing="2">RE</text>
+          <text x="97" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#111111" letter-spacing="2">A</text>
+          <rect x="101" y="38" width="26" height="3" rx="0.5" fill="#FFFFFF"/>
+          <line x1="103" y1="34" x2="103" y2="42" stroke="#111111" stroke-width="2"/>
+          <line x1="115" y1="34" x2="115" y2="42" stroke="#111111" stroke-width="2"/>
+          <line x1="125" y1="34" x2="125" y2="42" stroke="#111111" stroke-width="2"/>
+          <line x1="103" y1="38" x2="125" y2="38" stroke="#111111" stroke-width="1.5"/>
+          <text x="133" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#111111" letter-spacing="2">L</text>
+          <text x="12" y="90" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="22" fill="#111111" letter-spacing="6">BOMBAS INJETORAS</text>
+          <line x1="10" y1="70" x2="160" y2="70" stroke="#111111" stroke-width="2"/>
+          <g transform="translate(200, 15)">
+            <polygon points="25,0 47,13 47,38 25,51 3,38 3,13" fill="none" stroke="#111111" stroke-width="2.5"/>
+            <line x1="25" y1="51" x2="25" y2="72" stroke="#111111" stroke-width="2.5"/>
+            <polygon points="20,72 30,72 25,80" fill="#111111"/>
+            <line x1="15" y1="25" x2="35" y2="25" stroke="#111111" stroke-width="1.5"/>
+            <line x1="25" y1="15" x2="25" y2="35" stroke="#111111" stroke-width="1.5"/>
+            <circle cx="25" cy="25" r="5" fill="#111111"/>
+          </g>
+          <text x="265" y="40" font-family="'Inter', 'Arial', sans-serif" font-weight="500" font-size="11" fill="#666666" letter-spacing="2">ESPECIALISTAS EM</text>
+          <text x="265" y="58" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="20" fill="#111111" letter-spacing="1">INJECAO DIESEL</text>
+          <text x="265" y="82" font-family="'Inter', 'Arial', sans-serif" font-weight="400" font-size="10" fill="#666666">Precisao. Confianca. Resultado.</text>
+        </svg>
+      </div>
+      <!-- Negative White on Green -->
+      <div class="logo-variant" style="background:#1B5E20;">
+        <span class="logo-variant-label" style="color:rgba(255,255,255,0.6);">Negativo / Verde</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="380" height="95">
+          <text x="10" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#FFFFFF" letter-spacing="2">RE</text>
+          <text x="97" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#FFFFFF" letter-spacing="2">A</text>
+          <rect x="101" y="38" width="26" height="3" rx="0.5" fill="#1B5E20"/>
+          <line x1="103" y1="34" x2="103" y2="42" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="115" y1="34" x2="115" y2="42" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="125" y1="34" x2="125" y2="42" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="103" y1="38" x2="125" y2="38" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="133" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#FFFFFF" letter-spacing="2">L</text>
+          <text x="12" y="90" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="22" fill="rgba(255,255,255,0.9)" letter-spacing="6">BOMBAS INJETORAS</text>
+          <line x1="10" y1="70" x2="160" y2="70" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+          <g transform="translate(200, 15)">
+            <polygon points="25,0 47,13 47,38 25,51 3,38 3,13" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+            <line x1="25" y1="51" x2="25" y2="72" stroke="#FFFFFF" stroke-width="2.5"/>
+            <polygon points="20,72 30,72 25,80" fill="#FFFFFF"/>
+            <line x1="15" y1="25" x2="35" y2="25" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="25" y1="15" x2="25" y2="35" stroke="#FFFFFF" stroke-width="1.5"/>
+            <circle cx="25" cy="25" r="5" fill="#FFFFFF"/>
+          </g>
+          <text x="265" y="40" font-family="'Inter', 'Arial', sans-serif" font-weight="500" font-size="11" fill="rgba(255,255,255,0.7)" letter-spacing="2">ESPECIALISTAS EM</text>
+          <text x="265" y="58" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="20" fill="#FFFFFF" letter-spacing="1">INJECAO DIESEL</text>
+          <text x="265" y="82" font-family="'Inter', 'Arial', sans-serif" font-weight="400" font-size="10" fill="rgba(255,255,255,0.7)">Precisao. Confianca. Resultado.</text>
+        </svg>
+      </div>
+      <!-- Negative White on Black -->
+      <div class="logo-variant" style="background:#111111;">
+        <span class="logo-variant-label" style="color:rgba(255,255,255,0.5);">Negativo / Preto</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="380" height="95">
+          <text x="10" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#FFFFFF" letter-spacing="2">RE</text>
+          <text x="97" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#FFFFFF" letter-spacing="2">A</text>
+          <rect x="101" y="38" width="26" height="3" rx="0.5" fill="#111111"/>
+          <line x1="103" y1="34" x2="103" y2="42" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="115" y1="34" x2="115" y2="42" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="125" y1="34" x2="125" y2="42" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="103" y1="38" x2="125" y2="38" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="133" y="62" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="64" fill="#FFFFFF" letter-spacing="2">L</text>
+          <text x="12" y="90" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="22" fill="rgba(255,255,255,0.9)" letter-spacing="6">BOMBAS INJETORAS</text>
+          <line x1="10" y1="70" x2="160" y2="70" stroke="#2E7D32" stroke-width="2"/>
+          <g transform="translate(200, 15)">
+            <polygon points="25,0 47,13 47,38 25,51 3,38 3,13" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
+            <line x1="25" y1="51" x2="25" y2="72" stroke="#2E7D32" stroke-width="2.5"/>
+            <polygon points="20,72 30,72 25,80" fill="#2E7D32"/>
+            <line x1="15" y1="25" x2="35" y2="25" stroke="#2E7D32" stroke-width="1.5"/>
+            <line x1="25" y1="15" x2="25" y2="35" stroke="#2E7D32" stroke-width="1.5"/>
+            <circle cx="25" cy="25" r="5" fill="#2E7D32"/>
+          </g>
+          <text x="265" y="40" font-family="'Inter', 'Arial', sans-serif" font-weight="500" font-size="11" fill="rgba(255,255,255,0.5)" letter-spacing="2">ESPECIALISTAS EM</text>
+          <text x="265" y="58" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="20" fill="#FFFFFF" letter-spacing="1">INJECAO DIESEL</text>
+          <text x="265" y="82" font-family="'Inter', 'Arial', sans-serif" font-weight="400" font-size="10" fill="rgba(255,255,255,0.5)">Precisao. Confianca. Resultado.</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Favicon -->
+    <div style="margin-top:32px;">
+      <div class="section-label" style="margin-bottom:16px;">Favicon</div>
+      <div style="display:flex; align-items:center; gap:32px;">
+        <div style="display:flex; gap:16px; align-items:flex-end;">
+          <div style="width:64px; height:64px; display:flex; align-items:center; justify-content:center;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64">
+              <rect width="32" height="32" rx="4" fill="#1B5E20"/>
+              <text x="16" y="23" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="22" fill="#FFFFFF" text-anchor="middle">R</text>
+              <line x1="9" y1="15" x2="14" y2="15" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+            </svg>
+          </div>
+          <div style="width:32px; height:32px; display:flex; align-items:center; justify-content:center;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+              <rect width="32" height="32" rx="4" fill="#1B5E20"/>
+              <text x="16" y="23" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="22" fill="#FFFFFF" text-anchor="middle">R</text>
+              <line x1="9" y1="15" x2="14" y2="15" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+            </svg>
+          </div>
+          <div style="width:16px; height:16px; display:flex; align-items:center; justify-content:center;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16">
+              <rect width="32" height="32" rx="4" fill="#1B5E20"/>
+              <text x="16" y="23" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="22" fill="#FFFFFF" text-anchor="middle">R</text>
+            </svg>
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--gray-mid); line-height:1.5;">
+          <strong style="color:var(--black);">Favicon</strong> — "R" estilizado com micro marca de calibracao<br>
+          Tamanho minimo: 16 x 16px | Formato: SVG, PNG, ICO
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="page-number">08</span>
+  <div class="page-footer-line"></div>
+</div>
+
+<!-- PAGE 9: LOGO RULES -->
+<div class="page">
+  <div class="page-inner">
+    <div class="section-label">04 — Conceito de Logo (continuacao)</div>
+    <div class="section-title">Regras de Uso</div>
+    <hr class="divider-green">
+
+    <!-- Protection Area -->
+    <div style="margin-top:32px;">
+      <div class="section-label" style="margin-bottom:16px;">Area de Protecao</div>
+      <div class="protection-area">
+        <span class="protection-label top">Altura do "R"</span>
+        <span class="protection-label bottom">Altura do "R"</span>
+        <span class="protection-label left">Min.</span>
+        <span class="protection-label right">Min.</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80">
+          <text x="10" y="48" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="50" fill="#1B5E20" letter-spacing="2">REAL</text>
+          <text x="12" y="70" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="16" fill="#111111" letter-spacing="5">BOMBAS INJETORAS</text>
+          <line x1="10" y1="53" x2="130" y2="53" stroke="#1B5E20" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div style="font-size:12px; color:var(--gray-mid); margin-top:8px;">Manter margem minima equivalente a altura da letra "R" ao redor do logo. Tamanho minimo: 120px (digital) / 30mm (impresso).</div>
+    </div>
+
+    <!-- Never Do This -->
+    <div style="margin-top:48px;">
+      <div class="section-label" style="margin-bottom:16px; color:#CC3333;">Nunca Faca Isso</div>
+      <div class="logo-dont-grid">
+        <!-- Rotated -->
+        <div class="logo-dont">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="100" height="34" style="transform:rotate(15deg);">
+            <text x="5" y="28" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="32" fill="#1B5E20">REAL</text>
+          </svg>
+          <span class="logo-dont-label">Rotacionar</span>
+        </div>
+        <!-- Stretched -->
+        <div class="logo-dont">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="100" height="34" style="transform:scaleX(1.5);">
+            <text x="5" y="28" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="32" fill="#1B5E20">REAL</text>
+          </svg>
+          <span class="logo-dont-label">Distorcer</span>
+        </div>
+        <!-- Wrong Color -->
+        <div class="logo-dont">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="100" height="34">
+            <text x="5" y="28" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="32" fill="#FF6600">REAL</text>
+          </svg>
+          <span class="logo-dont-label">Cores Erradas</span>
+        </div>
+        <!-- Shadow -->
+        <div class="logo-dont">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="100" height="34" style="filter:drop-shadow(3px 3px 4px rgba(0,0,0,0.5));">
+            <text x="5" y="28" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="32" fill="#1B5E20">REAL</text>
+          </svg>
+          <span class="logo-dont-label">Adicionar Sombra</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimum Sizes -->
+    <div style="margin-top:40px;">
+      <div class="section-label" style="margin-bottom:16px;">Tamanhos Minimos</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px;">
+        <div style="text-align:center; padding:24px; background:var(--gray-light); border-radius:4px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="180" height="48">
+            <text x="5" y="40" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="42" fill="#1B5E20">REAL</text>
+            <text x="7" y="58" font-family="'Barlow Condensed', sans-serif" font-weight="600" font-size="14" fill="#111" letter-spacing="4">BOMBAS INJETORAS</text>
+          </svg>
+          <div style="font-size:11px; color:var(--gray-mid); margin-top:12px; font-weight:600;">COMPLETO<br>Min: 120px / 30mm</div>
+        </div>
+        <div style="text-align:center; padding:24px; background:var(--gray-light); border-radius:4px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="80" height="27">
+            <text x="5" y="30" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="34" fill="#1B5E20">REAL</text>
+          </svg>
+          <div style="font-size:11px; color:var(--gray-mid); margin-top:12px; font-weight:600;">REDUZIDO<br>Min: 60px / 15mm</div>
+        </div>
+        <div style="text-align:center; padding:24px; background:var(--gray-light); border-radius:4px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+            <rect width="32" height="32" rx="4" fill="#1B5E20"/>
+            <text x="16" y="23" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="22" fill="#FFF" text-anchor="middle">R</text>
+          </svg>
+          <div style="font-size:11px; color:var(--gray-mid); margin-top:12px; font-weight:600;">FAVICON<br>Min: 16 x 16px</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="page-number">09</span>
+  <div class="page-footer-line"></div>
+</div>
+
+<!-- ============================== -->
+<!-- PAGE 10: ELEMENTOS GRAFICOS    -->
+<!-- ============================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="section-label">05 — Elementos Graficos</div>
+    <div class="section-title">Patterns e Elementos</div>
+    <hr class="divider-green">
+
+    <!-- Patterns -->
+    <div class="pattern-grid">
+      <!-- Diagonal -->
+      <div class="pattern-card">
+        <div class="pattern-preview pat-diagonal"></div>
+        <div class="pattern-info">
+          <div class="pattern-name">Linhas Diagonais</div>
+          <div class="pattern-desc">45 graus, 2px, espacamento 12px. Verde #1B5E20 a 20% sobre fundo escuro. Ref: sinalizacao industrial.</div>
+        </div>
+      </div>
+      <!-- Hex Grid -->
+      <div class="pattern-card">
+        <div class="pattern-preview pat-hex"></div>
+        <div class="pattern-info">
+          <div class="pattern-name">Grade Hexagonal</div>
+          <div class="pattern-desc">Hexagonos 40px, stroke 1px, verde a 15%. Ref: porcas e parafusos mecanicos.</div>
+        </div>
+      </div>
+      <!-- Calibration Lines -->
+      <div class="pattern-card">
+        <div class="pattern-preview pat-calibration" style="display:flex; align-items:center; justify-content:center;">
+          <svg width="100%" height="100%" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet">
+            <!-- Main horizontal line -->
+            <line x1="20" y1="80" x2="220" y2="80" stroke="#1B5E20" stroke-width="1"/>
+            <!-- Tick marks -->
+            <line x1="20" y1="74" x2="20" y2="86" stroke="#1B5E20" stroke-width="1.5"/>
+            <line x1="40" y1="76" x2="40" y2="84" stroke="#1B5E20" stroke-width="1"/>
+            <line x1="60" y1="76" x2="60" y2="84" stroke="#1B5E20" stroke-width="1"/>
+            <line x1="80" y1="76" x2="80" y2="84" stroke="#1B5E20" stroke-width="1"/>
+            <line x1="100" y1="76" x2="100" y2="84" stroke="#1B5E20" stroke-width="1"/>
+            <line x1="120" y1="72" x2="120" y2="88" stroke="#1B5E20" stroke-width="2"/>
+            <line x1="140" y1="76" x2="140" y2="84" stroke="#1B5E20" stroke-width="1"/>
+            <line x1="160" y1="76" x2="160" y2="84" stroke="#1B5E20" stroke-width="1"/>
+            <line x1="180" y1="76" x2="180" y2="84" stroke="#1B5E20" stroke-width="1"/>
+            <line x1="200" y1="76" x2="200" y2="84" stroke="#1B5E20" stroke-width="1"/>
+            <line x1="220" y1="74" x2="220" y2="86" stroke="#1B5E20" stroke-width="1.5"/>
+            <!-- Second line -->
+            <line x1="20" y1="110" x2="220" y2="110" stroke="#1B5E20" stroke-width="1" opacity="0.4"/>
+            <line x1="20" y1="106" x2="20" y2="114" stroke="#1B5E20" stroke-width="1" opacity="0.4"/>
+            <line x1="60" y1="107" x2="60" y2="113" stroke="#1B5E20" stroke-width="1" opacity="0.4"/>
+            <line x1="100" y1="107" x2="100" y2="113" stroke="#1B5E20" stroke-width="1" opacity="0.4"/>
+            <line x1="120" y1="104" x2="120" y2="116" stroke="#1B5E20" stroke-width="1.5" opacity="0.4"/>
+            <line x1="140" y1="107" x2="140" y2="113" stroke="#1B5E20" stroke-width="1" opacity="0.4"/>
+            <line x1="180" y1="107" x2="180" y2="113" stroke="#1B5E20" stroke-width="1" opacity="0.4"/>
+            <line x1="220" y1="106" x2="220" y2="114" stroke="#1B5E20" stroke-width="1" opacity="0.4"/>
+            <!-- Top line -->
+            <line x1="20" y1="50" x2="220" y2="50" stroke="#1B5E20" stroke-width="1" opacity="0.25"/>
+            <line x1="20" y1="46" x2="20" y2="54" stroke="#1B5E20" stroke-width="1" opacity="0.25"/>
+            <line x1="120" y1="44" x2="120" y2="56" stroke="#1B5E20" stroke-width="1.5" opacity="0.25"/>
+            <line x1="220" y1="46" x2="220" y2="54" stroke="#1B5E20" stroke-width="1" opacity="0.25"/>
+          </svg>
+        </div>
+        <div class="pattern-info">
+          <div class="pattern-name">Linhas de Calibracao</div>
+          <div class="pattern-desc">Marca perpendicular a cada 20px, central com 10px. Ref: instrumentos de medicao.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dividers -->
+    <div style="margin-top:40px;">
+      <div class="section-label" style="margin-bottom:16px;">Divisores e Bordas</div>
+      <div class="divider-demo">
+        <div class="divider-item">
+          <div class="divider-label">Divisor Primario</div>
+          <div style="width:60px; height:2px; background:var(--green-primary); margin:16px 0;"></div>
+          <div style="font-size:11px; color:var(--gray-mid);">2px, #1B5E20, 60px<br>Separar titulo de conteudo</div>
+        </div>
+        <div class="divider-item">
+          <div class="divider-label">Divisor Secundario</div>
+          <div style="width:100%; height:1px; background:var(--gray-light); margin:16px 0;"></div>
+          <div style="font-size:11px; color:var(--gray-mid);">1px, #F5F5F5, 100%<br>Separar secoes internas</div>
+        </div>
+        <div class="divider-item">
+          <div class="divider-label">Borda de Card</div>
+          <div style="border:1px solid #E0E0E0; border-left:4px solid var(--green-primary); padding:16px; margin:16px 0; font-size:13px; color:var(--black);">Card com destaque lateral verde</div>
+        </div>
+        <div class="divider-item">
+          <div class="divider-label">Borda de Destaque</div>
+          <div style="border:2px solid var(--green-primary); border-radius:4px; padding:16px; margin:16px 0; font-size:13px; color:var(--black);">Elemento em foco (form, CTA)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Icons -->
+    <div style="margin-top:32px;">
+      <div class="section-label" style="margin-bottom:16px;">Estilo de Icones</div>
+      <div style="display:flex; gap:24px; align-items:center; flex-wrap:wrap;">
+        <!-- Gear icon -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <span style="font-size:10px; color:var(--gray-mid); text-transform:uppercase; letter-spacing:0.04em;">Servicos</span>
+        </div>
+        <!-- Wrench icon -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+          <span style="font-size:10px; color:var(--gray-mid); text-transform:uppercase; letter-spacing:0.04em;">Manutencao</span>
+        </div>
+        <!-- Truck icon -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+          <span style="font-size:10px; color:var(--gray-mid); text-transform:uppercase; letter-spacing:0.04em;">Transporte</span>
+        </div>
+        <!-- Shield icon -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+          </svg>
+          <span style="font-size:10px; color:var(--gray-mid); text-transform:uppercase; letter-spacing:0.04em;">Garantia</span>
+        </div>
+        <!-- Clock icon -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span style="font-size:10px; color:var(--gray-mid); text-transform:uppercase; letter-spacing:0.04em;">Agilidade</span>
+        </div>
+        <!-- Phone icon -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span style="font-size:10px; color:var(--gray-mid); text-transform:uppercase; letter-spacing:0.04em;">Contato</span>
+        </div>
+      </div>
+      <div style="margin-top:16px; font-size:12px; color:var(--gray-mid);">
+        <strong style="color:var(--black);">Estilo:</strong> Line icons, stroke 2px, round cap/join, 24x24px. Familia recomendada: Lucide Icons ou Phosphor Icons.
+      </div>
+    </div>
+  </div>
+  <span class="page-number">10</span>
+  <div class="page-footer-line"></div>
+</div>
+
+<!-- ============================== -->
+<!-- PAGE 11: CSS CUSTOM PROPERTIES -->
+<!-- ============================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="section-label">06 — CSS Custom Properties</div>
+    <div class="section-title">Design Tokens</div>
+    <hr class="divider-green">
+    <p class="section-subtitle">Todas as variaveis CSS definidas para implementacao consistente em qualquer projeto digital.</p>
+
+    <div class="code-block" style="margin-top:32px;">
+      <div class="code-header">
+        <span class="code-dot red"></span>
+        <span class="code-dot yellow"></span>
+        <span class="code-dot green"></span>
+        <span class="code-title">design-tokens.css</span>
+      </div>
+      <div class="code-body"><span class="comment">/* ============================================
+   REAL BOMBAS INJETORAS — Design Tokens
+   Brandbook v1.0 | Marco 2026
+   ============================================ */</span>
+
+<span class="selector">:root</span> {
+  <span class="comment">/* --- CORES --- */</span>
+  <span class="prop">--color-primary</span>: <span class="val">#1B5E20</span>;
+  <span class="prop">--color-primary-light</span>: <span class="val">#2E7D32</span>;
+  <span class="prop">--color-primary-dark</span>: <span class="val">#0D3B11</span>;
+  <span class="prop">--color-primary-rgb</span>: <span class="val">27, 94, 32</span>;
+
+  <span class="prop">--color-secondary</span>: <span class="val">#111111</span>;
+  <span class="prop">--color-text</span>: <span class="val">#111111</span>;
+  <span class="prop">--color-text-light</span>: <span class="val">#666666</span>;
+  <span class="prop">--color-text-inverse</span>: <span class="val">#FFFFFF</span>;
+
+  <span class="prop">--color-bg</span>: <span class="val">#FFFFFF</span>;
+  <span class="prop">--color-bg-alt</span>: <span class="val">#F5F5F5</span>;
+  <span class="prop">--color-bg-dark</span>: <span class="val">#111111</span>;
+  <span class="prop">--color-bg-brand</span>: <span class="val">#1B5E20</span>;
+
+  <span class="comment">/* --- TIPOGRAFIA --- */</span>
+  <span class="prop">--font-primary</span>: <span class="val">'Barlow Condensed', sans-serif</span>;
+  <span class="prop">--font-secondary</span>: <span class="val">'Inter', sans-serif</span>;
+
+  <span class="comment">/* --- TAMANHOS --- */</span>
+  <span class="prop">--text-h1</span>: <span class="val">3rem</span>;        <span class="comment">/* 48px */</span>
+  <span class="prop">--text-h2</span>: <span class="val">2.25rem</span>;     <span class="comment">/* 36px */</span>
+  <span class="prop">--text-h3</span>: <span class="val">1.5rem</span>;      <span class="comment">/* 24px */</span>
+  <span class="prop">--text-body</span>: <span class="val">1rem</span>;       <span class="comment">/* 16px */</span>
+  <span class="prop">--text-small</span>: <span class="val">0.875rem</span>;  <span class="comment">/* 14px */</span>
+  <span class="prop">--text-caption</span>: <span class="val">0.75rem</span>; <span class="comment">/* 12px */</span>
+
+  <span class="comment">/* --- ESPACAMENTO --- */</span>
+  <span class="prop">--space-xs</span>: <span class="val">0.25rem</span>;   <span class="comment">/* 4px */</span>
+  <span class="prop">--space-sm</span>: <span class="val">0.5rem</span>;    <span class="comment">/* 8px */</span>
+  <span class="prop">--space-md</span>: <span class="val">1rem</span>;      <span class="comment">/* 16px */</span>
+  <span class="prop">--space-lg</span>: <span class="val">1.5rem</span>;    <span class="comment">/* 24px */</span>
+  <span class="prop">--space-xl</span>: <span class="val">2rem</span>;      <span class="comment">/* 32px */</span>
+  <span class="prop">--space-section</span>: <span class="val">5rem</span>; <span class="comment">/* 80px */</span>
+
+  <span class="comment">/* --- BORDAS E SOMBRAS --- */</span>
+  <span class="prop">--radius-sm</span>: <span class="val">2px</span>;
+  <span class="prop">--radius-md</span>: <span class="val">4px</span>;
+  <span class="prop">--shadow-sm</span>: <span class="val">0 1px 3px rgba(0,0,0,0.08)</span>;
+  <span class="prop">--shadow-md</span>: <span class="val">0 4px 12px rgba(0,0,0,0.1)</span>;
+  <span class="prop">--shadow-lg</span>: <span class="val">0 8px 24px rgba(0,0,0,0.12)</span>;
+
+  <span class="comment">/* --- TRANSICOES --- */</span>
+  <span class="prop">--transition-fast</span>: <span class="val">150ms ease</span>;
+  <span class="prop">--transition-base</span>: <span class="val">250ms ease</span>;
+}</div>
+    </div>
+  </div>
+  <span class="page-number">11</span>
+  <div class="page-footer-line"></div>
+</div>
+
+<!-- ============================== -->
+<!-- PAGE 12: APLICACOES            -->
+<!-- ============================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="section-label">07 — Aplicacoes da Marca</div>
+    <div class="section-title">Mockups de Aplicacao</div>
+    <hr class="divider-green">
+
+    <div class="app-grid" style="margin-top:32px;">
+      <!-- Business Card Front -->
+      <div>
+        <div class="section-label" style="margin-bottom:12px;">Cartao de Visita — Frente</div>
+        <div class="biz-card">
+          <div class="biz-card-front">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60" width="180" height="36" style="margin-bottom:16px;">
+              <text x="0" y="32" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="36" fill="#1B5E20">REAL</text>
+              <text x="0" y="50" font-family="'Barlow Condensed', sans-serif" font-weight="600" font-size="12" fill="#111" letter-spacing="4">BOMBAS INJETORAS</text>
+              <line x1="0" y1="37" x2="95" y2="37" stroke="#1B5E20" stroke-width="1.5"/>
+            </svg>
+            <div style="font-family:var(--font-display); font-weight:700; font-size:14px; color:var(--black); text-transform:uppercase;">Joao da Silva</div>
+            <div style="font-family:var(--font-body); font-weight:500; font-size:11px; color:var(--gray-mid); margin-top:2px;">Tecnico Especialista</div>
+            <div class="biz-stripe"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business Card Back -->
+      <div>
+        <div class="section-label" style="margin-bottom:12px;">Cartao de Visita — Verso</div>
+        <div class="biz-card">
+          <div class="biz-card-back">
+            <div style="font-family:var(--font-body); font-weight:500; font-size:11px; color:rgba(255,255,255,0.8); line-height:2;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.88.36 1.75.7 2.58a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.34 1.7.57 2.58.7A2 2 0 0 1 22 16.92z"/></svg>
+                (XX) 9XXXX-XXXX
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                contato@realbombas.com.br
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Rua da Oficina, 123 — Cidade/UF
+              </div>
+            </div>
+            <div style="position:absolute; bottom:12px; right:16px; z-index:1;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" opacity="0.3">
+                <text x="16" y="24" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="24" fill="#FFF" text-anchor="middle">R</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section Mock -->
+    <div style="margin-top:40px;">
+      <div class="section-label" style="margin-bottom:12px;">Preview — Hero Section do Site</div>
+      <div class="hero-mock">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:auto;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" width="140" height="35">
+            <text x="0" y="28" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="30" fill="#FFFFFF">REAL</text>
+            <text x="0" y="42" font-family="'Barlow Condensed', sans-serif" font-weight="600" font-size="10" fill="rgba(255,255,255,0.8)" letter-spacing="3">BOMBAS INJETORAS</text>
+          </svg>
+          <div style="display:flex; gap:16px; font-family:var(--font-body); font-size:11px; color:rgba(255,255,255,0.6);">
+            <span>SERVICOS</span> <span>SOBRE</span> <span>CONTATO</span>
+          </div>
+        </div>
+        <div style="margin-top:auto; margin-bottom:auto;">
+          <div style="font-family:var(--font-display); font-weight:700; font-size:32px; color:#FFF; text-transform:uppercase; line-height:1.1; letter-spacing:-0.02em;">
+            Especialistas em<br>Injecao Diesel
+          </div>
+          <div style="font-family:var(--font-body); font-size:13px; color:rgba(255,255,255,0.7); margin-top:12px; max-width:320px; line-height:1.5;">
+            Precisao no diagnostico. Confianca no resultado. Mais de 20 anos de experiencia.
+          </div>
+          <div style="margin-top:20px;">
+            <span style="display:inline-block; font-family:var(--font-display); font-weight:700; font-size:12px; letter-spacing:0.05em; text-transform:uppercase; color:#FFF; background:var(--green-primary); padding:10px 24px; border-radius:4px;">Solicite Orcamento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Media Mock -->
+    <div style="margin-top:40px;">
+      <div class="section-label" style="margin-bottom:12px;">Template — Post Feed (1080 x 1080)</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+        <div class="social-mock">
+          <div class="social-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" width="100" height="25">
+              <text x="0" y="20" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="22" fill="#FFFFFF">REAL</text>
+            </svg>
+          </div>
+          <div class="social-body">
+            <div style="font-family:var(--font-display); font-weight:700; font-size:20px; text-transform:uppercase; color:var(--black); line-height:1.15;">
+              Calibracao de<br>Bicos Injetores
+            </div>
+            <div style="width:40px; height:2px; background:var(--green-primary); margin:12px auto;"></div>
+            <div style="font-family:var(--font-body); font-size:11px; color:var(--gray-mid); line-height:1.5;">
+              Precisao micrometrica com equipamentos de ultima geracao
+            </div>
+          </div>
+          <div class="social-footer">
+            <span style="font-family:var(--font-body); font-size:10px; color:rgba(255,255,255,0.7); letter-spacing:0.04em;">(XX) 9XXXX-XXXX | @realbombasinjetoras</span>
+          </div>
+        </div>
+
+        <!-- Color application examples -->
+        <div>
+          <div class="section-label" style="margin-bottom:12px;">Exemplos de Aplicacao de Cor</div>
+          <div style="display:grid; gap:8px;">
+            <div style="background:var(--green-primary); padding:16px 20px; border-radius:4px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-family:var(--font-display); font-weight:700; font-size:14px; color:#FFF; text-transform:uppercase;">CTA Primario</span>
+              <span style="font-family:var(--font-body); font-size:10px; color:rgba(255,255,255,0.7);">#1B5E20 + #FFF</span>
+            </div>
+            <div style="background:var(--black); padding:16px 20px; border-radius:4px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-family:var(--font-display); font-weight:700; font-size:14px; color:#FFF; text-transform:uppercase;">Header / Rodape</span>
+              <span style="font-family:var(--font-body); font-size:10px; color:rgba(255,255,255,0.5);">#111 + #FFF</span>
+            </div>
+            <div style="background:var(--gray-light); padding:16px 20px; border-radius:4px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-family:var(--font-display); font-weight:700; font-size:14px; color:var(--black); text-transform:uppercase;">Secao Alternativa</span>
+              <span style="font-family:var(--font-body); font-size:10px; color:var(--gray-mid);">#F5F5F5 + #111</span>
+            </div>
+            <div style="background:#FFF; padding:16px 20px; border-radius:4px; border:1px solid #E0E0E0; border-left:4px solid var(--green-primary); display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-family:var(--font-display); font-weight:700; font-size:14px; color:var(--green-primary); text-transform:uppercase;">Card de Servico</span>
+              <span style="font-family:var(--font-body); font-size:10px; color:var(--gray-mid);">Borda #1B5E20</span>
+            </div>
+            <div style="background:var(--green-primary); padding:16px 20px; border-radius:4px; position:relative; overflow:hidden; display:flex; justify-content:space-between; align-items:center;">
+              <div style="position:absolute; inset:0; background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(255,255,255,0.06) 8px,rgba(255,255,255,0.06) 10px);"></div>
+              <span style="font-family:var(--font-display); font-weight:700; font-size:14px; color:#FFF; text-transform:uppercase; position:relative;">Banner + Pattern</span>
+              <span style="font-family:var(--font-body); font-size:10px; color:rgba(255,255,255,0.7); position:relative;">Diagonal 45deg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="page-number">12</span>
+  <div class="page-footer-line"></div>
+</div>
+
+<!-- ============================== -->
+<!-- FINAL PAGE: CREDITS            -->
+<!-- ============================== -->
+<div class="page">
+  <div class="credits-page">
+    <div style="margin-bottom:48px;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="56" height="56" style="margin-bottom:24px;">
+        <rect width="32" height="32" rx="4" fill="#1B5E20"/>
+        <text x="16" y="23" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="22" fill="#FFFFFF" text-anchor="middle">R</text>
+        <line x1="9" y1="15" x2="14" y2="15" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+      </svg>
+    </div>
+    <div style="width:60px; height:2px; background:var(--green-primary); margin:0 auto 40px;"></div>
+    <div style="font-family:var(--font-display); font-weight:700; font-size:48px; color:#FFF; text-transform:uppercase; letter-spacing:-0.02em; line-height:1.05;">
+      Real Bombas<br>Injetoras
+    </div>
+    <div style="font-family:var(--font-display); font-weight:600; font-size:18px; color:var(--green-light); letter-spacing:0.2em; text-transform:uppercase; margin-top:16px;">
+      Brandbook
+    </div>
+    <div style="width:40px; height:1px; background:rgba(255,255,255,0.2); margin:48px auto;"></div>
+    <div style="font-family:var(--font-body); font-size:13px; color:rgba(255,255,255,0.5); line-height:2;">
+      Desenvolvido por <strong style="color:rgba(255,255,255,0.8);">Nova — Designer de Marca</strong><br>
+      SQUAD EXTREMO<br>
+      v1.0 | Marco 2026
+    </div>
+    <div style="position:absolute; bottom:40px; left:0; right:0; text-align:center;">
+      <div style="font-family:var(--font-body); font-size:10px; color:rgba(255,255,255,0.2); letter-spacing:0.1em; text-transform:uppercase;">
+        Precisao. Confianca. Resultado.
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
